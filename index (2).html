@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сөз тап</title>
+<meta name="claude:search" content="Kazakh word-guessing party game for two teams, similar to Alias (Элиас). Players explain Kazakh words against a timer, across four levels of 100 words each, including Advanced proverbs and idioms, and anyone may guess the last word. Madder-red page with a white felt word card, ram-horn ornaments and a yurt under mountains. Interface is in Kazakh.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap">
+<style>
+:root{--red:#a81c2b;--deep:#7c101d;--felt:#fff9f0;--ink:#2b0a0f;--teal:#19c2bd}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:#fff;color-scheme:light;font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+section{min-height:100%;max-width:560px;margin:auto;padding:18px 18px 26px;display:flex;flex-direction:column;gap:16px}
+h1,h2,p{margin:0}h1{font-size:44px;line-height:1.05;font-weight:800}h2{font-size:32px;line-height:1.1;font-weight:800;overflow-wrap:anywhere}
+button,input{font:inherit;border:0;border-radius:14px;min-height:48px;color:var(--ink)}
+button{cursor:pointer;font-weight:600;padding:10px 14px;background:var(--felt);touch-action:manipulation}
+button:active{transform:translateY(2px)}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.go{background:var(--teal);font-weight:800;font-size:21px;min-height:62px;box-shadow:0 5px 0 #0a7773}
+.line{background:var(--deep);color:#fff}
+.row{display:flex;gap:10px}.row>*{flex:1 1 0}
+.felt{background:var(--felt);color:var(--ink);border-radius:22px;padding:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="horn" viewBox="0 0 120 60"><path d="M60 58V30C60 8 24 2 16 22c-5 14 12 24 20 14 5-8-4-14-9-9M60 30C60 8 96 2 104 22c5 14-12 24-20 14-5-8 4-14 9-9" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></symbol></svg>
+
+<style>
+.scene{display:block;width:100%;height:clamp(190px,32vh,290px)}
+#setup section{padding-top:0}
+fieldset{border:0;margin:0;padding:0}legend{padding:0 0 7px;font-weight:600}
+.pick button{background:var(--deep);color:#fff;padding:8px 6px}.pick button[aria-pressed=true]{background:var(--felt);color:var(--ink)}
+.pick small{display:block;font-weight:400;font-size:14px}
+@media (max-width:430px){.pick[data-k="level"]{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pick[data-k="level"] button{min-height:62px}}
+input{width:100%;padding:0 14px;background:var(--felt);font-weight:600;font-size:17px}
+details{background:var(--deep);border-radius:14px;padding:12px 16px}summary{cursor:pointer;font-weight:600;min-height:28px}details ul{margin:8px 0 0;padding-left:20px}
+</style>
+<div id="setup">
+<svg class="scene" viewBox="0 0 720 290" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7a86b"/><stop offset="1" stop-color="#ffdca8"/></linearGradient></defs>
+<rect width="720" height="290" fill="url(#sky)"/><circle cx="490" cy="92" r="42" fill="#fff6dd"/>
+<path d="M0 190L90 110l60 50L270 50l90 95 70-60 100 90 80-60 110 90v115H0z" fill="#d9705c"/>
+<path d="M270 50l-44 41 24 5 16-12 20 20 14-15 18 8zM430 85l-30 26 20 4 14-8 20 12 8-2z" fill="#fff6e8"/>
+<path d="M0 215q130-60 300-15t420-20v110H0z" fill="#c23f42"/>
+<ellipse cx="372" cy="262" rx="150" ry="13" fill="#7c101d" opacity=".5"/>
+<path d="M262 190h200v70q-100 14-200 0z" fill="#fff9f0"/><path d="M410 190h52v70q-25 4-52 6z" fill="#ecd9c4"/>
+<path d="M248 194q28-62 92-78h44q64 16 92 78-114 18-228 0z" fill="#fffdf8"/><path d="M384 116q64 16 92 78-32 5-64 7-2-52-44-85z" fill="#ecd9c4"/>
+<path d="M336 118q26-20 52 0-26 8-52 0z" fill="#7c101d"/>
+<path d="M260 204q102 17 204 0v14q-102 17-204 0z" fill="#0e9994"/>
+<path d="M338 198h48v68h-48z" fill="#a81c2b"/><path d="M362 198v68M346 210h8v44h-8zM370 210h8v44h-8z" stroke="#fff9f0" stroke-width="2.5" fill="none"/>
+<g color="#a81c2b"><use href="#horn" x="284" y="160" width="46" height="24"/><use href="#horn" x="339" y="160" width="46" height="24"/><use href="#horn" x="394" y="160" width="46" height="24"/></g>
+<path d="M0 252q180-22 360 8t360-10v40H0z" fill="#a81c2b"/></svg>
+<section>
+<div><h1>Сөз тап</h1><p>Сөзді айтпай түсіндір, командаң тапсын</p></div>
+<fieldset><legend>Командалар</legend><div class="row"><input id="n0" maxlength="16" aria-label="Бірінші команда" autocomplete="off"><input id="n1" maxlength="16" aria-label="Екінші команда" autocomplete="off"></div></fieldset>
+<fieldset><legend>Деңгей, әрқайсысында 100 сөз</legend><div class="row pick" data-k="level"><button data-v="0">Бастауыш<small>оңай</small></button><button data-v="1">Орташа<small>қиындау</small></button><button data-v="2">Еркін<small>қиын</small></button><button data-v="3">Advanced<small>ең қиын</small></button></div></fieldset>
+<fieldset><legend>Раунд уақыты, секунд</legend><div class="row pick" data-k="time"><button data-v="30">30</button><button data-v="60">60</button><button data-v="90">90</button></div></fieldset>
+<fieldset><legend>Жеңіске қажет ұпай</legend><div class="row pick" data-k="goal"><button data-v="20">20</button><button data-v="30">30</button><button data-v="50">50</button></div></fieldset>
+<button class="go" id="start">Ойынды бастау</button>
+<details><summary>Ойын ережесі</summary><ul><li>Бір ойыншы экрандағы сөзді түсіндіреді, командасы табады.</li><li>Сөздің өзін, түбірлес сөздерді және аудармасын айтуға болмайды.</li><li>Табылған сөз: 1 ұпай. Өткізген сөзге айып жоқ.</li><li>Уақыт біткенде экранда тұрған соңғы сөзді екі команда да таба алады.</li><li>Екі команда бірдей рет ойнаған соң, қажет ұпайға жеткен әрі ұпайы көп команда жеңеді.</li></ul></details>
+</section></div>
+
+<style>
+.score{display:grid;gap:12px}.score div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-weight:600;align-items:end}.score b{font-size:30px;line-height:1;font-weight:800}
+.score i{grid-column:1/-1;height:12px;border-radius:9px;background:#f0dccb;overflow:hidden}.score i u{display:block;height:100%;background:var(--red)}.score div+div u{background:#0e9994}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}.horn{width:130px;height:65px;margin:0 auto;color:var(--teal)}
+</style>
+<section id="ready" hidden><div class="felt score"></div><div class="mid"><svg class="horn" aria-hidden="true"><use href="#horn"/></svg><p>Кезек</p><h2 id="who"></h2><p>Телефонды түсіндіретін ойыншыға беріңіз</p></div><button class="go" id="go">Бастау</button><button class="line" id="quit">Ойынды аяқтау</button></section>
+
+<style>
+#play{height:100%}.top{display:flex;align-items:center;gap:10px}.top b{font-size:46px;line-height:1;font-weight:800;flex:1;font-variant-numeric:tabular-nums}
+.now{display:flex;justify-content:space-between;gap:12px}.now span{flex:none}.bar{height:10px;border-radius:9px;background:var(--deep);overflow:hidden}.bar u{display:block;height:100%;background:var(--teal)}
+.card{flex:1;min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;color:var(--red);box-shadow:0 8px 0 var(--deep)}
+.card svg{width:120px;height:60px;flex:none}.card svg:last-child{transform:rotate(180deg)}
+#word{color:var(--ink);font-weight:800;line-height:1.12;max-width:100%}
+#word.in{animation:in .18s}@keyframes in{from{transform:scale(.9);opacity:.3}}
+#last{display:grid;gap:10px;text-align:center}#play .row button{min-height:72px;font-size:20px}
+</style>
+<section id="play" hidden><div class="top"><b id="sec" role="timer"></b><button class="line" id="snd"></button><button class="line" id="pause"></button></div><div class="bar"><u id="fill"></u></div><div class="now"><strong id="team"></strong><span>Табылды: <strong id="cnt"></strong></span></div>
+<div class="felt card"><svg aria-hidden="true"><use href="#horn"/></svg><div id="word" aria-live="polite"></div><svg aria-hidden="true"><use href="#horn"/></svg></div>
+<div class="row" id="acts"><button id="skip">Өткізу</button><button class="go" id="ok">Таптық</button></div>
+<div id="last" hidden><strong>Уақыт бітті! Соңғы сөзді кім тапты?</strong><div class="row"><button data-o="0"></button><button data-o="1"></button></div><button class="line" data-o="-1">Ешкім таппады</button></div></section>
+
+<style>
+#list{display:grid;gap:8px}#list button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start;width:100%}#list span{flex:none;font-size:15px;max-width:48%;overflow-wrap:anywhere}#list button.no{background:var(--deep);color:#fff}
+</style>
+<section id="result" hidden><h2>Раунд нәтижесі</h2><p>Қате болса, сөзді басып түзетіңіз</p><div id="list"></div><div class="felt score"></div><button class="go" id="next">Жалғастыру</button></section>
+
+<section id="win" hidden><div class="mid"><svg class="horn" style="width:220px;height:110px" aria-hidden="true"><use href="#horn"/></svg><p>Жеңімпаз</p><h1 id="winner" style="overflow-wrap:anywhere"></h1><p>Құттықтаймыз!</p></div><div class="felt score"></div><button class="go" id="again">Қайта ойнау</button><button class="line" id="home">Баптауларға оралу</button></section>
+
+<script>
+{
+const WORDS=[
+`ана,әке,бала,қыз,ұл,аға,әпке,іні,ата,әже,үй,есік,терезе,үстел,орындық,төсек,кілем,шам,кілт,айна,нан,су,сүт,шай,ет,май,тұз,қант,алма,жүзім,ит,мысық,ат,сиыр,қой,ешкі,түйе,тауық,құс,балық,күн,ай,жұлдыз,аспан,жер,тау,өзен,көл,теңіз,орман,қар,жаңбыр,жел,бұлт,от,тас,ағаш,гүл,жапырақ,шөп,бас,көз,құлақ,мұрын,ауыз,қол,аяқ,шаш,тіс,жүрек,кітап,қалам,дәптер,мектеп,мұғалім,дос,сабақ,сурет,ойын,доп,көйлек,шалбар,етік,қолғап,сөмке,сағат,ақша,дүкен,көше,қала,жол,көпір,көлік,ұшақ,қасық,пышақ,тәрелке,дәрігер,ән,қыс`,
+`көрші,қонақ,туыс,жолдас,басшы,аспаз,сатушы,жүргізуші,әнші,суретші,жазушы,аудармашы,ұшқыш,тігінші,құрылысшы,балықшы,аңшы,заңгер,жеңімпаз,сәулетші,қуаныш,реніш,қорқыныш,сағыныш,махаббат,күлкі,көз жасы,ұят,қызғаныш,арман,саяхат,мереке,сыйлық,үйлену тойы,кездесу,жарыс,жеңіс,демалыс,әңгіме,құпия,домбыра,киіз үй,бауырсақ,қымыз,қазы,бешбармақ,құрт,наурызкөже,шапан,сәукеле,қасқыр,аю,түлкі,қоян,бүркіт,тасбақа,көбелек,ара,құмырсқа,жылан,найзағай,кемпірқосақ,боран,тұман,жер сілкінісі,сарқырама,шөл,арал,үңгір,мұздық,тоңазытқыш,шаңсорғыш,үтік,қайшы,ине,баспалдақ,көзілдірік,қолшатыр,әмиян,сандық,аурухана,дәріхана,кітапхана,мұражай,әуежай,бекет,наубайхана,асхана,шаштараз,саябақ,емтихан,білім,ғылым,ғарыш,ғаламтор,жаңалық,хабарландыру,тілек,уәде,өтірік`,
+`намыс,ар-ұждан,парасат,қанағат,ынсап,мейірім,сабыр,төзім,тәкаппарлық,екіжүзділік,тәуелсіздік,әділеттілік,жауапкершілік,егемендік,бостандық,теңдік,ынтымақ,келісім,сенім,опасыздық,сана,қиял,болмыс,тағдыр,мәңгілік,ақиқат,күмән,түйсік,зерде,шабыт,шаңырақ,кереге,уық,босаға,құдалық,сүйінші,көрімдік,бата,тұсаукесер,шілдехана,асар,жеті ата,құрдас,нағашы,жиен,бәсіре,ерулік,базарлық,шашу,қоштасу,көкпар,тоғызқұмалақ,асық ату,қыз қуу,айтыс,жырау,батыр,шежіре,алтыбақан,құсбегі,қас пен көздің арасында,төбесі көкке жету,мұрнын шүйіру,тісін қайрау,жүрегі тас төбесіне шығу,аузына су толтырып алу,қой аузынан шөп алмас,құлағына алтын сырға,қолы ашық,көзді ашып-жұмғанша,ит өлген жер,түймедейді түйедей ету,қой үстінде бозторғай жұмыртқалаған,екі кеменің басын ұстау,су жүрек,тас бауыр,ақ көңіл,бармағын тістеу,жерден жеті қоян тапқандай,сең соққан балықтай,мемлекет,үкімет,сайлау,заңнама,қоғам,өркениет,мәдениет,мұра,дәстүр,ұрпақ,тапқырлық,бедел,сын,дау-дамай,ұсыныс,кедергі,мүмкіндік,дағдарыс,ықпал,салдар`
+].map(s=>s.split(','));
+WORDS.push([
+  "Адамдықтан үлкен ат жоқ, наннан үлкен ас жоқ.",
+  "Адам тастай берік, гүлдей нәзік.",
+  "Ат жақсысын мақта, адам жақсысын жақта.",
+  "Адам ұйымшыл, мал үйіршіл.",
+  "Бейтаныс кісі – Бітеу жаңғақ.",
+  "Қалыптан безсең де, халықтан безбе.",
+  "Халқым – қазынам, қазаным, туғаным – туырлығым.",
+  "Халық сүймес, халық сүйген – Суға батпас, отқа күймес.",
+  "Халыққа қарсы жүру – Ағысқа қарсы жүзу.",
+  "Туған жер – тұғырың, туған ел – қыдырың.",
+  "Мезгіл жетсе, мұз да ерір.",
+  "Туғаныңмен туыспасаң Кең дүниеге сыйыспайсың.",
+  "Ағайын ала болса, ауыздағысынан айырылар.",
+  "Тәрбиелі адам – тағалы атпен тең.",
+  "Қай жерің ауырса, жаның сол жерде.",
+  "Ауырып ем іздегенше, ауырмайтын жол ізде.",
+  "Арпа, бидай ас екен, алтын, күміс тас екен.",
+  "Жұғын бар жерде – шыбын бар, шыбын бар жерде – шығын бар.",
+  "Еңбексіз өмір жоқ, ауырсыз жеңіл жоқ.",
+  "Қолы қимылдағанның Ауызы қимылдар.",
+  "Ынта болса адамда, қиын іс жоқ ғаламда.",
+  "Ойнап сөйлесең де, ойлап сөйле.",
+  "Ғылым гауһар – Бағасы жоқ.",
+  "Жаңылмас жақ болмас, сүрінбес тұяқ болмас.",
+  "Тойған тамақ түске жетпес, ықылас естен кетпес.",
+  "Шақырған жерден қалма, шақырмаған жерге барма.",
+  "Малыңа сүйенбе, арыңа сүйен.",
+  "Өтірік – қаңбақ, шын – салмақ.",
+  "Отты үрлеген жағар, шындықты іздеген табар.",
+  "Күн ортақ, ай ортақ, жақсы ортақ.",
+  "Жақсы лебіз – Жарым ырыс.",
+  "Бармын деп мақтанба, жоқпын деп қорланба.",
+  "Бар болсаң – аспа, жоқ болсаң – саспа.",
+  "Таудай талаптан – бармақтай бақ.",
+  "Басыңнан бақ тайғанда, қалыбыңа барарсың.",
+  "Бұлт қайда қонса, береке сонда көшеді.",
+  "Қайырсыз пайдадан – қайырлы залал.",
+  "Бір жол бар жақын, жақын да болса алыс.",
+  "Бір жол бар алыс, алыс та болса жақын.",
+  "Қарның ашса қосқа бар, қайғың асса досқа бар.",
+  "Досы жоқ адам – Тұзы жоқ тағам.",
+  "Айырылмастай досыңа Қайырылмастай сөз айтпа.",
+  "Ақыл – алтын сандық, адамына қарай ашылар.",
+  "Ақыл арымас, алтын шірімес.",
+  "Ашу – дұшпан, ақыл – дос.",
+  "Ымға түсінбеген, дымға түсінбейді.",
+  "Бүргеге өкпелеп тоныңды отқа тастама.",
+  "Ас тасыса, қатығы төгілер, ашу тасыса, ақылы төгілер.",
+  "Ашудан ақыл көп болса, ашу не етер?",
+  "Ескі киімді баптағаның, жаңа киімді сақтағаның.",
+  "Атыңнан айырылсаң да, ер-тоқымыңнан айырылма.",
+  "Қасықтап жинағанды шөміштеп төкпе.",
+  "Қазанға түскен қайтып қапқа түспейді.",
+  "Кішіпейлділік кішілік емес, кісілік қасиет.",
+  "Екі кісі сығылысса, бір кісілік орын бар.",
+  "Есіктен орын тапсаң, төрге озба.",
+  "Өзінің шарқын білген, өзгенің нарқын біледі.",
+  "Аяз би, әліңді біл, құмырсқа, жолыңды біл.",
+  "Тағасының күмісіне мақтанба, атыңның жүрісіне мақтан.",
+  "Көппін деп мақтанба, жалғыздық бар.",
+  "Өзім білем деген, өрге баспас.",
+  "Бір құмалақ бір қарын майды шірітеді.",
+  "Таршылықты көрмесең кемшілікті білмессің.",
+  "Қолы ашықтың – жолы ашық.",
+  "Етпен қарын тоқ, ниетпен жаның тоқ.",
+  "Берсең – аларсың, ексең – орарсың.",
+  "Бүтін берсең, бүтін аласың.",
+  "Аласыға алтау аз, бересіге бесеу көп.",
+  "Берместің асы піспес, қазаны оттан түспес.",
+  "Ағасы бардың жағасы бар, інісі бардың тынысы бар.",
+  "Жалғыз тері тон болмас, жалғыздың сөзі оң болмас.",
+  "Жалғыз үйдің тамағы жетсе де, табағы жетпес.",
+  "Жалғыз ағаш орман болмас, жалғыз кірпіш қорған болмас.",
+  "Көсеу ұзын болса, қол күймес.",
+  "Қыстың қамын жаз ойла, жаздың қамын қыс ойла.",
+  "Бір күндік жолға шықсаң, үш күндік жол азық ал.",
+  "Жақсылықты көп қуған, бақ-дәулетке молығар.",
+  "Ағын су бал татыр, ақ балығы май татыр.",
+  "Бұлақ болмаса, өзен болмас еді.",
+  "Су басынан бұзылады, балық басынан шіриді.",
+  "Жемес жерде от бар, ішпес жерде су бар.",
+  "Жаздың бір күні, қыстың мың күні.",
+  "Сәуір болмай, тәуір болмас.",
+  "Сұңқар орманға тартар, тұлпар қорғанға тартар.",
+  "Ақ қар көп болса – ақ нан көп.",
+  "Ағаш – жапырағымен, жер – топырағымен.",
+  "Аттан айырылсаң да, ер-тоқымыңнан айырылма.",
+  "Көңіл кең болса, үйдің тарлығы білінбес.",
+  "Жақсы сөз – жарым ырыс.",
+  "Қисықтың көлеңкесі де қисық.",
+  "Жат асыңа қарайды, дос басыңа қарайды.",
+  "Жатқан жыланның құйрығын баспа.",
+  "Қазан қайнап тұрса, ақыл сайрап тұрады.",
+  "Көп сөз – күміс, аз сөз – алтын.",
+  "Күріш арқасында күрмек су ішер.",
+  "Өнер – ағып жатқан бұлақ, ғылым – жанып тұрған шырақ.",
+  "Ашу арындайды, ақыл аяңдайды.",
+  "Сабын кірді ашады, сабырсыз сырды ашады.",
+  "Жемісті ағаштың басы төмен.",
+  "Күркіреген бұлттың жаңбыры аз."
+]);
+const KEY='soz-tap-1',$=i=>document.getElementById(i),all=q=>document.querySelectorAll(q);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={scr:'setup',names:['Бүркіттер','Барыстар'],level:0,time:60,goal:30,snd:true,pts:[0,0],turn:0,log:[],word:'',left:0,paused:false,over:false,decks:[[],[],[]]};
+let end=0,tick=0,beeped=0,ac=null,endAt=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const name=i=>S.names[i].trim()||(i?'2-команда':'1-команда');
+
+function beep(f,d){if(!S.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.16,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+// Words do not repeat until all 100 of a level have been shown.
+function draw(){let d=S.decks[S.level]||(S.decks[S.level]=[]);if(!d.length){d=[...WORDS[S.level]];for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}if(d[d.length-1]===S.word)d.reverse();S.decks[S.level]=d}S.word=d.pop()}
+const gain=i=>S.log.filter(x=>x.o===i).length;
+function score(extra){const h=[0,1].map(i=>{const p=S.pts[i]+(extra?gain(i):0);return `<div><span>${esc(name(i))}</span><b>${p} / ${S.goal}</b><i><u style="width:${Math.min(100,p/S.goal*100)}%"></u></i></div>`}).join('');all('.score').forEach(e=>e.innerHTML=h)}
+function showWord(){const w=$('word'),L=Math.max(...S.word.split(/[ ]/).map(x=>x.length));w.textContent=S.paused?'Үзіліс':S.word;w.style.fontSize=S.paused?'38px':`min(${S.word.length>24?30:S.word.length>14?38:54}px,${(102/Math.max(L,6)).toFixed(1)}vw)`;w.classList.remove('in');void w.offsetWidth;w.classList.add('in')}
+function clock(){$('sec').textContent=Math.ceil(S.left/1000);$('fill').style.width=S.left/S.time/10+'%'}
+function render(){
+ for(const s of['setup','ready','play','result','win'])$(s).hidden=s!==S.scr;
+ score(S.scr==='result');
+ if(S.scr==='setup'){[0,1].forEach(i=>{if($('n'+i).value!==S.names[i])$('n'+i).value=S.names[i]});all('.pick button').forEach(b=>b.setAttribute('aria-pressed',S[b.parentNode.dataset.k]===+b.dataset.v))}
+ if(S.scr==='ready')$('who').textContent=name(S.turn);
+ if(S.scr==='play'){clock();showWord();$('team').textContent=name(S.turn);$('cnt').textContent=gain(S.turn);$('snd').textContent=S.snd?'Дыбыс: иә':'Дыбыс: жоқ';$('pause').textContent=S.paused?'Ойнау':'Үзіліс';$('pause').hidden=S.over;$('acts').hidden=S.over;$('last').hidden=!S.over;$('ok').disabled=$('skip').disabled=S.paused;$('acts').style.opacity=S.paused?.4:1;all('#last .row button').forEach((b,i)=>b.textContent=name(i))}
+ if(S.scr==='result')$('list').innerHTML=S.log.map((x,i)=>`<button data-i="${i}" class="${x.o<0?'no':''}">${esc(x.w)}<span>${x.o<0?'табылмады':x.last?esc(name(x.o))+' +1':'+1'}</span></button>`).join('');
+ if(S.scr==='win')$('winner').textContent=name(S.pts[0]>S.pts[1]?0:1);
+ save();
+}
+const go=s=>{S.scr=s;render();scrollTo(0,0)};
+function run(){clearInterval(tick);end=Date.now()+S.left;tick=setInterval(()=>{S.left=Math.max(0,end-Date.now());clock();const s=Math.ceil(S.left/1000);if(s<=5&&s>0&&s!==beeped){beeped=s;beep(660,.12)}if(!S.left){clearInterval(tick);S.over=true;endAt=Date.now();beep(330,.7);render()}},100)}
+function pause(){if(S.scr!=='play'||S.over||S.paused)return;clearInterval(tick);S.left=Math.max(1,end-Date.now());S.paused=true;render()}
+function answer(o){if(S.paused||S.over)return;S.log.push({w:S.word,o});if(o>=0)beep(880,.1);draw();render()}
+function newGame(){S.pts=[0,0];S.turn=0;S.log=[];go('ready')}
+
+[0,1].forEach(i=>$('n'+i).addEventListener('input',e=>{S.names[i]=e.target.value;save()}));
+all('.pick button').forEach(b=>b.onclick=()=>{S[b.parentNode.dataset.k]=+b.dataset.v;render()});
+$('start').onclick=$('again').onclick=newGame;
+$('home').onclick=$('quit').onclick=()=>go('setup');
+$('go').onclick=()=>{S.log=[];S.left=S.time*1000;S.paused=S.over=false;beeped=0;draw();go('play');beep(520,.12);run()};
+$('ok').onclick=()=>answer(S.turn);$('skip').onclick=()=>answer(-1);
+$('snd').onclick=()=>{S.snd=!S.snd;$('snd').textContent=S.snd?'Дыбыс: иә':'Дыбыс: жоқ';save()};
+$('pause').onclick=()=>{if(S.paused){S.paused=false;render();run()}else pause()};
+// The short delay stops a tap meant for "Таптық" from landing on a team as time runs out.
+$('last').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||Date.now()-endAt<600)return;S.log.push({w:S.word,o:+b.dataset.o,last:true});go('result')};
+$('list').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=S.log[b.dataset.i];x.o=x.last?(x.o+2)%3-1:x.o<0?S.turn:-1;const i=b.dataset.i;render();$('list').children[i].focus()};
+$('next').onclick=()=>{[0,1].forEach(i=>S.pts[i]+=gain(i));S.log=[];const full=S.turn===1;S.turn=1-S.turn;const[a,b]=S.pts;go(full&&Math.max(a,b)>=S.goal&&a!==b?'win':'ready')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+document.addEventListener('keydown',e=>{if(S.scr!=='play'||S.over||e.repeat)return;if(e.key==='ArrowRight')answer(S.turn);if(e.key==='ArrowLeft')answer(-1)});
+
+const hot=window.claude?.hot;
+function boot(d){let o=d&&d.scr?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o&&o.scr)S={...S,...o};if(S.scr==='play'&&!S.over)S.paused=true;render()}
+hot?.snapshot?.(()=>S);
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script></body></html>
