@@ -2,7 +2,7 @@
 <html lang="kk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Сөз тап</title>
-<meta name="claude:search" content="Kazakh word-guessing party game for two teams, similar to Alias (Элиас). Players explain Kazakh words against a timer, across four levels of 100 words each, including Advanced proverbs and idioms, and anyone may guess the last word. Madder-red page with a white felt word card, ram-horn ornaments and a yurt under mountains. Interface is in Kazakh.">
+<meta name="claude:search" content="Kazakh word-guessing party game for two teams, similar to Alias (Элиас). Players explain Kazakh words against a timer, across five levels: four levels of 100 words each including Advanced proverbs and idioms, plus a thematic level of 250 words split into seven topics (тағам, дәстүр, ұлттық ойын, сөз, көлік, ағза, мәдениет). Anyone may guess the last word. Madder-red page with a white felt word card, ram-horn ornaments and a yurt under mountains. Interface is in Kazakh.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap">
 <style>
 :root{--red:#a81c2b;--deep:#7c101d;--felt:#fff9f0;--ink:#2b0a0f;--teal:#19c2bd}
@@ -31,6 +31,12 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0 0 7px;font-weight:600}
 @media (max-width:430px){.pick[data-k="level"]{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pick[data-k="level"] button{min-height:62px}}
 input{width:100%;padding:0 14px;background:var(--felt);font-weight:600;font-size:17px}
 details{background:var(--deep);border-radius:14px;padding:12px 16px}summary{cursor:pointer;font-weight:600;min-height:28px}details ul{margin:8px 0 0;padding-left:20px}
+.pick[data-k="level"],.pick[data-k="topic"]{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.pick[data-k="level"] button{min-height:64px}
+.pick[data-k="level"] .wide{grid-column:1/-1}
+.pick[data-k="topic"]{grid-template-columns:repeat(3,1fr)}
+.pick[data-k="topic"] button{min-height:58px;font-size:15px;padding:8px 4px}
+.pick small{font-size:13px}
 </style>
 <div id="setup">
 <svg class="scene" viewBox="0 0 720 290" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -50,7 +56,7 @@ details{background:var(--deep);border-radius:14px;padding:12px 16px}summary{curs
 <section>
 <div><h1>Сөз тап</h1><p>Сөзді айтпай түсіндір, командаң тапсын</p></div>
 <fieldset><legend>Командалар</legend><div class="row"><input id="n0" maxlength="16" aria-label="Бірінші команда" autocomplete="off"><input id="n1" maxlength="16" aria-label="Екінші команда" autocomplete="off"></div></fieldset>
-<fieldset><legend>Деңгей, әрқайсысында 100 сөз</legend><div class="row pick" data-k="level"><button data-v="0">Бастауыш<small>оңай</small></button><button data-v="1">Орташа<small>қиындау</small></button><button data-v="2">Еркін<small>қиын</small></button><button data-v="3">Advanced<small>ең қиын</small></button></div></fieldset>
+<fieldset><legend>Деңгей</legend><div class="row pick" data-k="level"><button data-v="0">Бастауыш<small>100 сөз</small></button><button data-v="1">Орташа<small>100 сөз</small></button><button data-v="2">Еркін<small>100 сөз</small></button><button data-v="3">Advanced<small>100 сөз</small></button><button data-v="4" class="wide">Тақырыптық<small>250 сөз, 7 тақырып</small></button></div></fieldset><fieldset id="tf" hidden><legend>Тақырып</legend><div class="row pick" data-k="topic"><button data-v="-1">Барлығы<small>250</small></button><button data-v="0">Тағам<small>45</small></button><button data-v="1">Дәстүр<small>40</small></button><button data-v="2">Ұлттық ойын<small>30</small></button><button data-v="3">Сөз<small>50</small></button><button data-v="4">Көлік<small>35</small></button><button data-v="5">Ағза<small>25</small></button><button data-v="6">Мәдениет<small>25</small></button></div></fieldset>
 <fieldset><legend>Раунд уақыты, секунд</legend><div class="row pick" data-k="time"><button data-v="30">30</button><button data-v="60">60</button><button data-v="90">90</button></div></fieldset>
 <fieldset><legend>Жеңіске қажет ұпай</legend><div class="row pick" data-k="goal"><button data-v="20">20</button><button data-v="30">30</button><button data-v="50">50</button></div></fieldset>
 <button class="go" id="start">Ойынды бастау</button>
@@ -194,16 +200,28 @@ WORDS.push([
   "Жемісті ағаштың басы төмен.",
   "Күркіреген бұлттың жаңбыры аз."
 ]);
+const TOPICS=[
+{n:"Тағам",w:["таба нан","салма","шелпек","қаттама","талқан","көже","тары","жент","майсөк","бөкпе","сорпа","жаубүйрек","әсіп","қимай","шыртылдақ","сірне","палау","қуырдақ","нарын","кеспе","жайма","үзбе","құйрық-бауыр","жарма","сүр ет","саумал","айран","қатық","қойыртпақ","шалап","балқаймақ","кілегей","қаймақ","сүзбе","уыз","ірімшік","іркіт","қорықтық","шұбат","қарта","жал","жая","борша","жөргем","шұжық"]},
+{n:"Дәстүр",w:["амал","асату","ат қою","ат құйрығын кесісу","байғазы","бастаңғы","бесікке салу","беташар","есік ашар","жарыс қазан","жасау","жоқтау","жылу жинау","киіт","кіндік шеше","күзем алу","кәде","көрісу","көңіл айту","неке қияр","сырға салу","сүндет той","сәлем салу","сәлемдеме","табалдырық аттау","тоқым қағар","тізе бүгу","түйе мұрындық","тұмар","төркіндеу","шарана шайқау","қалау","қалың мал","қонақасы","қыз айттыру","қыз алып қашу","қыз кәде","қымызмұрындық","құда түсу","жар-жар"]},
+{n:"Ұлттық ойын",w:["бұғынбақ","соқыртеке","арқан тарту","білектесу","аударыспақ","теңге ілу","бөрік теппек","тымақ ұру","орамал тастау","сақина тастау","бес тас","қазан доп","жасырынбақ","таяқ жүгірту","шертпек","үш орындық","бәйге","аламан бәйге","тай жарыс","жорға жарыс","қазақ күресі","ақ байпақ","көген тартыс","айқұлақ","тұтқын алу","қамалды қорғау","домалақ ағаш","жаяу жарыс","қарғымақ","шалма"]},
+{n:"Сөз",w:["жәрмеңке","керуен","асу","жайлау","қыстау","белдеу","көкжиек","шатқал","айлақ","мұнара","қорған","бекініс","аңыз","жұмбақ","жаңылтпаш","дастан","толғау","кесене","бейіт","қақпа","дарбаза","алаң","бұйым","шөміш","ожау","келі","диірмен","қоржын","торсық","кебеже","бесік","тұғыр","шымылдық","кірпіш","әйнек","баспана","қора","қайық","желкен","қармақ","тұзақ","қақпан","таразы","ұста","өрнек","білезік","тақия","белбеу","найза","үзеңгі"]},
+{n:"Көлік",w:["Toyota","Hyundai","Kia","BMW","Mercedes-Benz","Audi","Volkswagen","Nissan","Honda","Mazda","Lexus","Chevrolet","Ford","Renault","Opel","Daewoo","Haval","Tesla","Porsche","Dodge","Land Rover","Cadillac","Jaguar","Lada","Bentley","Ferrari","Lamborghini","Hummer","Chevrolet Camaro","Toyota Camry","Toyota Land Cruiser","Volkswagen Passat","Volkswagen Golf","Mitsubishi","Acura"]},
+{n:"Ағза",w:["бауыр","бүйрек","қуық","талақ","ұйқы безі","өңеш","кеңірдек","көмекей","қабырға","омыртқа","бұғана","жауырын","шеміршек","буын","бұлшық ет","тамыр","жүйке","сегізкөз","тік ішек","бадамша","балтыр","табан","таңдай","кәрі жілік","асықты жілік"]},
+{n:"Мәдениет",w:["қобыз","жетіген","шертер","сыбызғы","сазсырнай","шаңқобыз","асатаяқ","дауылпаз","даңғыра","дабыл","қоңырау","үскірік","текемет","сырмақ","аяққап","кесеқап","басқұр","күй","терме","жыр","бақсы","мүйізсырнай","тұскиіз","шым ши","шешен"]}
+];
+WORDS.push(TOPICS.flatMap(t=>t.w));
 const KEY='soz-tap-1',$=i=>document.getElementById(i),all=q=>document.querySelectorAll(q);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let S={scr:'setup',names:['Бүркіттер','Барыстар'],level:0,time:60,goal:30,snd:true,pts:[0,0],turn:0,log:[],word:'',left:0,paused:false,over:false,decks:[[],[],[]]};
+let S={scr:'setup',names:['Бүркіттер','Барыстар'],level:0,topic:-1,time:60,goal:30,snd:true,pts:[0,0],turn:0,log:[],word:'',left:0,paused:false,over:false,decks:{}};
 let end=0,tick=0,beeped=0,ac=null,endAt=0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const name=i=>S.names[i].trim()||(i?'2-команда':'1-команда');
 
 function beep(f,d){if(!S.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.16,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
-// Words do not repeat until all 100 of a level have been shown.
-function draw(){let d=S.decks[S.level]||(S.decks[S.level]=[]);if(!d.length){d=[...WORDS[S.level]];for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}if(d[d.length-1]===S.word)d.reverse();S.decks[S.level]=d}S.word=d.pop()}
+const pool=()=>S.level===4?(S.topic<0?WORDS[4]:TOPICS[S.topic].w):WORDS[S.level];
+const dkey=()=>S.level===4?'t'+S.topic:'l'+S.level;
+// Words do not repeat until every word of the chosen level and topic has been shown.
+function draw(){const k=dkey();let d=S.decks[k];if(!d){d=[];S.decks[k]=d}if(!d.length){d=[...pool()];for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}if(d[d.length-1]===S.word)d.reverse()}S.word=d.pop()}
 const gain=i=>S.log.filter(x=>x.o===i).length;
 function score(extra){const h=[0,1].map(i=>{const p=S.pts[i]+(extra?gain(i):0);return `<div><span>${esc(name(i))}</span><b>${p} / ${S.goal}</b><i><u style="width:${Math.min(100,p/S.goal*100)}%"></u></i></div>`}).join('');all('.score').forEach(e=>e.innerHTML=h)}
 function showWord(){const w=$('word'),L=Math.max(...S.word.split(/[ ]/).map(x=>x.length));w.textContent=S.paused?'Үзіліс':S.word;w.style.fontSize=S.paused?'38px':`min(${S.word.length>24?30:S.word.length>14?38:54}px,${(102/Math.max(L,6)).toFixed(1)}vw)`;w.classList.remove('in');void w.offsetWidth;w.classList.add('in')}
@@ -211,7 +229,7 @@ function clock(){$('sec').textContent=Math.ceil(S.left/1000);$('fill').style.wid
 function render(){
  for(const s of['setup','ready','play','result','win'])$(s).hidden=s!==S.scr;
  score(S.scr==='result');
- if(S.scr==='setup'){[0,1].forEach(i=>{if($('n'+i).value!==S.names[i])$('n'+i).value=S.names[i]});all('.pick button').forEach(b=>b.setAttribute('aria-pressed',S[b.parentNode.dataset.k]===+b.dataset.v))}
+ if(S.scr==='setup'){[0,1].forEach(i=>{if($('n'+i).value!==S.names[i])$('n'+i).value=S.names[i]});all('.pick button').forEach(b=>b.setAttribute('aria-pressed',S[b.parentNode.dataset.k]===+b.dataset.v));$('tf').hidden=S.level!==4}
  if(S.scr==='ready')$('who').textContent=name(S.turn);
  if(S.scr==='play'){clock();showWord();$('team').textContent=name(S.turn);$('cnt').textContent=gain(S.turn);$('snd').textContent=S.snd?'Дыбыс: иә':'Дыбыс: жоқ';$('pause').textContent=S.paused?'Ойнау':'Үзіліс';$('pause').hidden=S.over;$('acts').hidden=S.over;$('last').hidden=!S.over;$('ok').disabled=$('skip').disabled=S.paused;$('acts').style.opacity=S.paused?.4:1;all('#last .row button').forEach((b,i)=>b.textContent=name(i))}
  if(S.scr==='result')$('list').innerHTML=S.log.map((x,i)=>`<button data-i="${i}" class="${x.o<0?'no':''}">${esc(x.w)}<span>${x.o<0?'табылмады':x.last?esc(name(x.o))+' +1':'+1'}</span></button>`).join('');
@@ -240,7 +258,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 document.addEventListener('keydown',e=>{if(S.scr!=='play'||S.over||e.repeat)return;if(e.key==='ArrowRight')answer(S.turn);if(e.key==='ArrowLeft')answer(-1)});
 
 const hot=window.claude?.hot;
-function boot(d){let o=d&&d.scr?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o&&o.scr)S={...S,...o};if(S.scr==='play'&&!S.over)S.paused=true;render()}
+function boot(d){let o=d&&d.scr?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o&&o.scr)S={...S,...o};if(!S.decks||Array.isArray(S.decks))S.decks={};if(typeof S.topic!=='number')S.topic=-1;if(S.scr==='play'&&!S.over)S.paused=true;render()}
 hot?.snapshot?.(()=>S);
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 }
